@@ -1,0 +1,259 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: linear-gradient(to bottom, #1a1a2e 0%, #16213e 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #fff;
+    overflow: hidden;
+}
+
+#gameContainer {
+    position: relative;
+    width: 800px;
+    height: 600px;
+    background: linear-gradient(to bottom, #0f3460 0%, #e8daef 100%);
+    border: 4px solid #533483;
+    box-shadow: 0 0 30px rgba(83, 52, 131, 0.5);
+    overflow: hidden;
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+}
+
+#ui {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.gauge-container {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 2px solid #fff;
+}
+
+.gauge-label {
+    font-size: 12px;
+    margin-bottom: 4px;
+    color: #ffd700;
+}
+
+.gauge {
+    width: 200px;
+    height: 20px;
+    background: #333;
+    border: 2px solid #fff;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+
+.gauge-fill {
+    height: 100%;
+    transition: width 0.3s;
+}
+
+.hp-fill {
+    background: linear-gradient(to right, #ff4444, #ff6666);
+}
+
+.warmth-fill {
+    background: linear-gradient(to right, #ff8800, #ffaa00);
+}
+
+#score {
+    font-size: 16px;
+    color: #fff;
+    text-shadow: 2px 2px 4px #000;
+}
+
+#startScreen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 20, 40, 0.95);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+#gameOverScreen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(40, 0, 0, 0.95);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+#helpScreen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 20, 40, 0.95);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.start-button, .retry-button {
+    background: linear-gradient(45deg, #ff6b35, #f7931e);
+    border: none;
+    color: white;
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+}
+
+.start-button:hover, .retry-button:hover {
+    background: linear-gradient(45deg, #e55a2b, #e08416);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+}
+
+h1 {
+    font-size: 32px;
+    color: #ff8800;
+    text-shadow: 3px 3px 6px #000;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.subtitle {
+    font-size: 18px;
+    color: #ffaa00;
+    margin-bottom: 30px;
+}
+
+button {
+    font-family: 'Courier New', monospace;
+    font-size: 20px;
+    padding: 15px 40px;
+    background: linear-gradient(to bottom, #ff8800, #ff6600);
+    color: #fff;
+    border: 3px solid #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    text-shadow: 2px 2px 4px #000;
+    transition: transform 0.2s;
+    pointer-events: auto;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.controls {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 14px;
+    color: #aaa;
+}
+
+.controls div {
+    margin: 5px 0;
+    padding: 5px 0;
+    font-size: 14px;
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.help-button, .back-button {
+    background: linear-gradient(45deg, #4CAF50, #45a049);
+    border: none;
+    color: white;
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+.help-button:hover, .back-button:hover {
+    background: linear-gradient(45deg, #45a049, #3d8b40);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+}
+
+.game-description {
+    max-width: 600px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.description-section {
+    margin-bottom: 25px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+}
+
+.character-info {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    gap: 10px;
+}
+
+.icon {
+    font-size: 24px;
+    margin-right: 10px;
+}
+
+.final-score {
+    font-size: 24px;
+    color: #ffd700;
+    margin: 20px 0;
+}

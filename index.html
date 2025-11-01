@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爆走！こたつ号 - 冬のぬくもり防衛戦 -</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas"></canvas>
+        
+        <div id="ui">
+            <div>
+                <div class="gauge-container">
+                    <div class="gauge-label">HP (耐久力)</div>
+                    <div class="gauge">
+                        <div class="gauge-fill hp-fill" id="hpBar" style="width: 100%"></div>
+                    </div>
+                    <div class="gauge-label">ぬくもりゲージ</div>
+                    <div class="gauge">
+                        <div class="gauge-fill warmth-fill" id="warmthBar" style="width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="gauge-container">
+                <div id="score">スコア: 0</div>
+                <div style="margin-top: 10px; font-size: 12px;">🍊 みかん: <span id="mikanCount">20</span></div>
+            </div>
+        </div>
+
+        <div id="startScreen">
+            <h1>爆走！こたつ号<br>- 冬のぬくもり防衛戦 -</h1>
+            <div class="subtitle">究極の自走型メカで極寒の世界を駆け抜けろ！</div>
+            
+            <div class="menu-buttons">
+                <button id="startButton" class="start-button">
+                    🎮 ゲーム開始！
+                </button>
+                <button id="helpButton" class="help-button">
+                    📖 用語・操作説明
+                </button>
+            </div>
+        </div>
+
+        <div id="helpScreen" class="hidden">
+            <h1>📖 用語・操作説明</h1>
+            
+            <div class="game-description">
+                <div class="description-section">
+                    <h4>📱 プレイヤー</h4>
+                    <div class="character-info">
+                        <span class="icon">🏠</span>
+                        <div>
+                            <strong>こたつ号（メカ）</strong><br>
+                            究極の自走型こたつメカ。ぬくもりパワーで稼働する。<br>
+                            Shiftキーでこたつに潜ってダメージを軽減できる。
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="description-section">
+                    <h4>👾 敵キャラクター</h4>
+                    <div class="character-info">
+                        <span class="icon">❄️</span>
+                        <div>
+                            <strong>冷気ウイルス</strong><br>
+                            空中を漂う氷の塊。触れるとHPとぬくもりが減少。<br>
+                            みかんで撃退可能。
+                        </div>
+                    </div>
+                    <div class="character-info">
+                        <span class="icon">🌨️</span>
+                        <div>
+                            <strong>吹雪ボス</strong><br>
+                            強力な冷気攻撃を放つボス敵。<br>
+                            倒すと大量のスコアとぬくもりを獲得。
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="description-section">
+                    <h4>🎯 操作方法</h4>
+                    <div class="controls">
+                        <div>⬆️⬇️ 上下移動</div>
+                        <div>🍊 スペースキー: みかん投げ</div>
+                        <div>🏠 Shiftキー: こたつに潜る（防御）</div>
+                    </div>
+                </div>
+            </div>
+            
+            <button id="backToMenuButton" class="back-button">
+                ⬅️ メニューに戻る
+            </button>
+        </div>
+
+        <div id="gameOverScreen" class="hidden">
+            <h1>ゲームオーバー</h1>
+            <div>スコア: <span id="finalScore">0</span></div>
+            <button id="retryButton" class="retry-button">もう一度挑戦</button>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
